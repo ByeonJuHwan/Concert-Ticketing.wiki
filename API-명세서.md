@@ -188,6 +188,41 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
   -d '{ \
         "concertOptionId": {concertOptionId}, \
         "seatNo": {seatId} , \
-        "token"
+        "token" : {token}
       }'
 ```
+**Response**
+
+```json
+{
+    "status": "PAYMENT_FAILED",
+    "message": "결제에 실패했습니다. 다시 시도해주세요."
+}
+```
+```json
+{
+  "code": "SEAT_UNAVAILABLE",
+  "message": "예약된 좌석이 없습니다."
+} 
+```
+```json
+{
+  "code": "INSUFFICIENT_POINTS",
+  "insufficient_point": 3000,
+  "point": 2000,
+  "message": "포인트 부족"
+} 
+```
+
+```json
+{
+    "status": "PAYMENT_SUCCESS",
+    "message": "결제가 성공적으로 완료되었습니다.",
+    "paymentId": "67890",
+    "reservationId": "12345",
+    "concertOptionId": {concertOptionId},
+    "seatNo": {seatId}
+}
+```
+
+
