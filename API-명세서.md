@@ -1,0 +1,184 @@
+# 콘서트 예약 서비스 API
+
+
+### 1. 유저 대기열 토큰 발급
+
+| Method | URI | Description         |
+|-----|-----|---------------------|
+| POST |/queue/token| 대기열 등록| 
+
+**Request**
+
+```http
+POST /api/login HTTP/1.1
+Host: example.com
+Content-Type: application/json
+
+{
+    "username": "user1",
+    "password": "password123"
+}
+```
+**Response**
+
+```json
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+---
+
+### 2. 예약 가능한 날짜 조회 API
+
+| Method | URI | Description         |
+|-----|-----|---------------------|
+| GET |/concerts/dates/available|예약 가능한 날짜 조회 | 
+
+**Request**
+
+```https
+curl -X GET https://{SERVER_URL}/concerts/dates/available \
+  -H "Authorization: Bearer {token}"
+```
+
+**Response**
+```json
+{
+  "code": "INVALID_WAIT_INFORMATION",
+  "message": "대기열이 만료되었습니다"
+}
+
+```
+
+```json
+{
+    {
+        "concertId": 1,
+        "title": "에스파 Supernova",
+        "date": "2024-07-15",
+        "venue": "Venue A",
+        "availableSeats": 50
+    },
+    {
+        "concertId": 2,
+        "title": "포스트 말론 내한공연",
+        "date": "2024-07-20",
+        "venue": "Venue B",
+        "availableSeats": 50
+    }
+}
+```
+
+---
+
+### 3.예악 가능 좌석 API
+
+| Method | URI | Description         |
+|-----|-----|---------------------|
+| GET |/concert/{concertOptionId}/seats/available|예약 가능한 좌석 조회 | 
+
+
+**Request**
+
+```https
+curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
+  -H "Authorization: Bearer {token}"
+```
+
+**Response**
+
+```json
+{
+  "code": "NO_SEATS_AVAILABLE",
+  "message": "예약 가능한 좌석이 없습니다."
+}
+```
+
+```json
+{
+  "concertOptionId" : 1,
+  "seats": [
+    {
+      "seat_id": 1,
+      "seat_number": 1,
+      "price": 5000
+    },
+    {
+      "seat_id": 23,
+      "seat_number": 16,
+      "price": 5000
+    },
+    {
+      "seat_id": 29,
+      "seat_number": 17,
+      "price": 5000
+    },
+    {
+      "seat_id": 59,
+      "seat_number": 25,
+      "price": 7500
+    },
+    {
+      "seat_id": 61,
+      "seat_number": 48,
+      "price": 10000
+    },
+    {
+      "seat_id": 89,
+      "seat_number": 50,
+      "price": 10000
+    }
+  ]
+}
+```
+
+---
+
+### 4. 콘서트 좌석 예약 API
+
+| Method | URI | Description         |
+|-----|-----|---------------------|
+| POST |/concerts/reserve-seat|콘서트 좌석 예약 | 
+
+
+**Request**
+
+```https
+  curl -X POST https://{SERVER_URL}/concerts/reserve-seat \
+  -H "Authorization: Bearer {token}" \
+  -d '{ \
+        "concertOptionId": {concertOptionId}, \
+        "seatNo": {seatId} 
+      }'
+```
+**Response**
+```json
+{
+  "code": "SEAT_NOT_FOUND",
+  "message": "존재하지 않는 좌석입니다. 다른 좌석을 선택해주세요"
+}
+```
+```json
+{
+  "code": "SEAT_ALREADY_RESERVED",
+  "message": "이미 예약된 좌석입니다. 다른 좌석을 선택해주세요"
+} 
+```
+```json
+{
+  "code": "TEMPORARY_RESERVATION_SUCCESS",
+  "message": "좌석이 임시 예약되었습니다. 결제를 완료해주세요, 만료시간 : yyyy-mm-dd hh:mm:ss"
+} 
+```
+
+---
+
+5. 콘서트 좌석 결제 API
+
+| Method | URI | Description         |
+|-----|-----|---------------------|
+| POST |/concerts/payments|콘서트 좌석 결재 | 
+
+
+
+
