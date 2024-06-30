@@ -1,6 +1,3 @@
-# 콘서트 예약 서비스 API
-
-
 ### 1. 유저 대기열 토큰 발급
 
 | Method | URI | Description         |
@@ -9,20 +6,28 @@
 
 **Request**
 
-```http
-POST /api/login HTTP/1.1
-Host: example.com
-Content-Type: application/json
-
-{
-    "userId": "user1",
-}
+```https
+  curl -X POST https://{SERVER_URL}/queue-tokens/generate \
+  -H "Content-Type: application/json" \
+  -d '{ \
+        "userUuid": "{userUuid}", \
+      }'
 ```
 **Response**
 
 ```json
 {
+    "status": "TOKEN_GENERATION_FAILED",
+    "message": "토큰 생성에 실패했습니다. 다시 시도해주세요."
+}
+```
+
+```json
+{
+    "status": "TOKEN_GENERATION_SUCCESS",
+    "message": "토큰이 성공적으로 생성되었습니다.",
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    "expiresAt": "2025-01-01T13:00:00"
 }
 ```
 ---
