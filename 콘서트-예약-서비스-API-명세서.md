@@ -41,7 +41,7 @@
 **Request**
 
 ```https
-curl -X GET https://{SERVER_URL}/concerts/dates/available \
+curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
   -H "Authorization: Bearer {token}"
 ```
 
