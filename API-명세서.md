@@ -15,8 +15,7 @@ Host: example.com
 Content-Type: application/json
 
 {
-    "username": "user1",
-    "password": "password123"
+    "userId": "user1",
 }
 ```
 **Response**
