@@ -200,8 +200,8 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 ```
 ```json
 {
-  "code": "SEAT_UNAVAILABLE",
-  "message": "예약된 좌석이 없습니다."
+  "code": "NO_SEATS_AVAILABLE",
+  "message": "예약 가능한 좌석이 없습니다"
 } 
 ```
 ```json
@@ -217,11 +217,74 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 {
     "status": "PAYMENT_SUCCESS",
     "message": "결제가 성공적으로 완료되었습니다.",
-    "paymentId": "67890",
     "reservationId": "12345",
-    "concertOptionId": {concertOptionId},
-    "seatNo": {seatId}
+    "seatNo": "1",
+    "concertVenue" : "서울 잠실 종합운동장",
+    "concertDate" : "2025-01-01",
+    "concertTime" : "13:00"
 }
 ```
 
+---
+
+6. 포인트 충정 API
+
+| Method | URI | Description         |
+|-----|-----|---------------------|
+| POST |/points/charge|포인트 충전 | 
+
+**Request**
+
+```https
+  curl -X POST https://{SERVER_URL}/points/charge \
+  -H "Authorization: Bearer {token}" \
+  -H "Content-Type: application/json" \
+  -d '{ \
+        "userId": {userId}, \
+        "amount": {amount} \
+      }'
+```
+
+**Response**
+
+```json
+{
+    "status": "CHARGE_FAILED",
+    "message": "포인트 충전에 실패했습니다. 다시 시도해주세요."
+}
+```
+
+```json
+{
+    "status": "CHARGE_SUCCESS",
+    "message": "포인트가 성공적으로 충전되었습니다.",
+    "currentPoints": 5000
+}
+```
+
+---
+
+7. 포인트 조회 API
+
+| Method | URI | Description         |
+|-----|-----|---------------------|
+| GET |/points/current |포인트 조회| 
+
+**Request**
+
+```https
+  curl -X GET https://{SERVER_URL}/points/current \
+  -H "Authorization: Bearer {token}" \
+  -H "Content-Type: application/json"
+```
+
+**Response**
+
+```json
+{
+    "status": "SUCCESS",
+    "message": "포인트 조회가 성공적으로 완료되었습니다.",
+    "currentPoints": 5000
+}
+```
 
