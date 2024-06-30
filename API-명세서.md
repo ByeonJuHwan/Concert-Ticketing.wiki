@@ -180,5 +180,14 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 | POST |/concerts/payments|콘서트 좌석 결재 | 
 
 
+**Request**
 
-
+```https
+  curl -X POST https://{SERVER_URL}/concerts/payments \
+  -H "Authorization: Bearer {token}" \
+  -d '{ \
+        "concertOptionId": {concertOptionId}, \
+        "seatNo": {seatId} , \
+        "token"
+      }'
+```
