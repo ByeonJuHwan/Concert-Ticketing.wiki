@@ -278,7 +278,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 **Request**
 
 ```https
-  curl -X GET https://{SERVER_URL}/points/current \
+  curl -X GET https://{SERVER_URL}/points/current?userId={userId} \
   -H "Authorization: Bearer {token}" \
   -H "Content-Type: application/json"
 ```
