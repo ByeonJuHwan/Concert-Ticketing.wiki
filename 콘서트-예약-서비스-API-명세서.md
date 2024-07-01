@@ -290,7 +290,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```https
   curl -X POST https://{SERVER_URL}/points/charge \
-  -H "Authorization: Bearer {token}" \
   -H "Content-Type: application/json" \
   -d '{ \
         "userId": {userId}, \
@@ -327,7 +326,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```https
   curl -X GET https://{SERVER_URL}/points/current?userId={userId} \
-  -H "Authorization: Bearer {token}" \
   -H "Content-Type: application/json"
 ```
 
