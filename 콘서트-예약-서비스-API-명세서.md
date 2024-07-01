@@ -32,7 +32,7 @@
 ```
 ---
 
-### 콘서트 목록 조회 API
+### 2. 콘서트 목록 조회 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -78,7 +78,7 @@ curl -X GET https://{SERVER_URL}/concerts\
 
 —-
 
-### 2. 예약 가능한 날짜 조회 API
+### 3. 예약 가능한 날짜 조회 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -123,7 +123,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
 
 ---
 
-### 3.예악 가능 좌석 API
+### 4.예악 가능 좌석 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -186,7 +186,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ---
 
-### 4. 콘서트 좌석 예약 API
+### 5. 콘서트 좌석 예약 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -225,7 +225,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ---
 
-### 5. 콘서트 좌석 결제 API
+### 6. 콘서트 좌석 결제 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -280,7 +280,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ---
 
-### 6. 포인트 충정 API
+### 7. 포인트 충전 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -317,7 +317,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ---
 
-### 7. 포인트 조회 API
+### 8. 포인트 조회 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
