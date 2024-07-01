@@ -32,6 +32,52 @@
 ```
 ---
 
+### 콘서트 목록 조회 API
+
+| Method | URI | Description         |
+|-----|-----|---------------------|
+| GET |/concerts|콘서트 목록 조회|
+
+**Request**
+
+```https
+curl -X GET https://{SERVER_URL}/concerts\
+  -H "Authorization: Bearer {token}"
+```
+
+**Response**
+```json
+{
+  "code": "INVALID_WAIT_INFORMATION",
+  "message": "대기열이 만료되었습니다"
+}
+
+```
+```json
+
+{
+    "concerts": [
+        {
+            "id": 1,
+            "concertName": "에스파 콘서트",
+            "concertDate": "2025-01-01",
+            "concertTime": "19:00",
+            "concertVenue": "서울 잠실 종합운동장"
+        },
+        {
+            "id": 2,
+            "concertName": "카라 콘서트",
+            "concertDate": "2025-02-01",
+            "concertTime": "18:00",
+            "concertVenue": "부산 사직 종합운동장"
+        }
+    ]
+}
+
+```
+
+—-
+
 ### 2. 예약 가능한 날짜 조회 API
 
 | Method | URI | Description         |
@@ -59,15 +105,17 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
     {
         "concertId": 1,
         "title": "에스파 Supernova",
-        "date": "2024-07-15",
-        "venue": "잠실 종합 운동장",
+        "concertDate": "2024-07-15",
+        "concertTime" : "13:00",
+        "concertVenue": "잠실 종합 운동장",
         "availableSeats": 50
     },
     {
         "concertId": 1,
         "title": "에스파 Supernova",
-        "date": "2024-07-16",
-        "venue": "도쿄돔",
+        "concertDate": "2024-07-16",
+        "concertTime" : "18:00"
+        "concertVenue": "도쿄돔",
         "availableSeats": 50
     }
 }
