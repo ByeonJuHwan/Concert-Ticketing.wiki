@@ -22,6 +22,7 @@
 }
 ```
 
+**200 OK**
 ```json
 {
     "status": "TOKEN_GENERATION_SUCCESS",
