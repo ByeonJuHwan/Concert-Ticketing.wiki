@@ -7,10 +7,10 @@
 **Request**
 
 ```https
-  curl -X POST https://{SERVER_URL}/queue-tokens/generate \
+  curl -X POST https://{SERVER_URL}/queue/token \
   -H "Content-Type: application/json" \
   -d '{ \
-        "userUuid": "{userUuid}", \
+        "userId": "{userId}", \
       }'
 ```
 **Response**
@@ -26,7 +26,7 @@
 {
     "status": "TOKEN_GENERATION_SUCCESS",
     "message": "토큰이 성공적으로 생성되었습니다.",
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "expiresAt": "2025-01-01T13:00:00"
 }
 ```
@@ -36,7 +36,7 @@
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
-| GET |/concerts/dates/available|예약 가능한 날짜 조회 | 
+| GET |/concerts/{concertId}/dates/available |예약 가능한 날짜 조회 | 
 
 **Request**
 
@@ -60,14 +60,14 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
         "concertId": 1,
         "title": "에스파 Supernova",
         "date": "2024-07-15",
-        "venue": "Venue A",
+        "venue": "잠실 종합 운동장",
         "availableSeats": 50
     },
     {
-        "concertId": 2,
-        "title": "포스트 말론 내한공연",
-        "date": "2024-07-20",
-        "venue": "Venue B",
+        "concertId": 1,
+        "title": "에스파 Supernova",
+        "date": "2024-07-16",
+        "venue": "도쿄돔",
         "availableSeats": 50
     }
 }
