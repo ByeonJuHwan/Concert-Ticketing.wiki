@@ -27,13 +27,43 @@
 {
     "status": "TOKEN_GENERATION_SUCCESS",
     "message": "토큰이 성공적으로 생성되었습니다.",
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "expiresAt": "2025-01-01T13:00:00"
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
 ```
+
+---
+### 2. 유저 토큰 정보 조회 API
+
+| Method | URI | Description         |
+|-----|-----|---------------------|
+| GET |/queue/token/status/{userId}| 대기열 정보 확인| 
+
+**Request**
+
+```https
+curl -X GET https://{SERVER_URL}/queue/token/status/{userId}
+```
+
+**Response**
+
+```json
+{
+  "code": "TOKEN_NOT_FOUND",
+  "message": "토큰 정보를 찾을 수 없습니다"
+}
+```
+
+```json
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "expiresAt": "2025-01-01T13:00:00",
+    "queueOrder": 1
+}
+```
+
 ---
 
-### 2. 콘서트 목록 조회 API
+### 3. 콘서트 목록 조회 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -49,10 +79,9 @@ curl -X GET https://{SERVER_URL}/concerts\
 **Response**
 ```json
 {
-  "code": "INVALID_WAIT_INFORMATION",
-  "message": "대기열이 만료되었습니다"
+  "code": "TOKEN_EXPIRED",
+  "message": "토큰이 만료되었습니다"
 }
-
 ```
 ```json
 
@@ -79,7 +108,7 @@ curl -X GET https://{SERVER_URL}/concerts\
 
 —-
 
-### 3. 예약 가능한 날짜 조회 API
+### 4. 예약 가능한 날짜 조회 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -93,12 +122,12 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
 ```
 
 **Response**
+
 ```json
 {
-  "code": "INVALID_WAIT_INFORMATION",
-  "message": "대기열이 만료되었습니다"
+  "code": "TOKEN_EXPIRED",
+  "message": "토큰이 만료되었습니다"
 }
-
 ```
 
 ```json
@@ -124,7 +153,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
 
 ---
 
-### 4.예악 가능 좌석 API
+### 5.예악 가능 좌석 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -201,7 +230,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
   -H "Authorization: Bearer {token}" \
   -d '{ \
         "concertOptionId": {concertOptionId}, \
-        "seatNo": {seatId} 
+        "seatNo": {seatNo} 
       }'
 ```
 **Response**
@@ -239,9 +268,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
   curl -X POST https://{SERVER_URL}/concerts/payments \
   -H "Authorization: Bearer {token}" \
   -d '{ \
-        "concertOptionId": {concertOptionId}, \
-        "seatNo": {seatId} , \
-        "token" : {token}
+        "userId": {userId} \
       }'
 ```
 **Response**
