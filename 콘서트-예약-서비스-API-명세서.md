@@ -240,8 +240,8 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-  "code": "TEMPORARY_RESERVATION_SUCCESS",
-  "message": "좌석이 임시 예약되었습니다. 결제를 완료해주세요, 만료시간 : yyyy-mm-dd hh:mm:ss"
+  "status": "PENDING",
+  "expiresAt": "yyyy-mm-dd hh:mm:ss",
 } 
 ```
 
