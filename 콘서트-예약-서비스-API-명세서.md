@@ -38,12 +38,12 @@
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
-| GET |/queue/token/status/{userId}| 대기열 정보 확인| 
+| GET |/queue/token/status?token={token}| 대기열 정보 확인| 
 
 **Request**
 
 ```https
-curl -X GET https://{SERVER_URL}/queue/token/status/{userId}
+curl -X GET https://{SERVER_URL}/queue/token/status?token={token}
 ```
 
 **Response**
