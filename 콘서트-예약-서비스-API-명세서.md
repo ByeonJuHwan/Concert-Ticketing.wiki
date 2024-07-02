@@ -327,7 +327,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
-| POST |/points/charge|포인트 충전 | 
+| PUT |/points/charge|포인트 충전 | 
 
 **Request**
 
