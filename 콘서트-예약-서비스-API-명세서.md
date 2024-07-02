@@ -15,20 +15,19 @@
 ```
 **Response**
 
-
-```json
-{
-    "status": "TOKEN_GENERATION_FAILED",
-    "message": "토큰 생성에 실패했습니다. 다시 시도해주세요."
-}
-```
-
-
 ```json
 {
     "status": "TOKEN_GENERATION_SUCCESS",
     "message": "토큰이 성공적으로 생성되었습니다.",
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+**Error**
+```json
+{
+    "status": "TOKEN_GENERATION_FAILED",
+    "message": "토큰 생성에 실패했습니다. 다시 시도해주세요."
 }
 ```
 
@@ -49,17 +48,17 @@ curl -X GET https://{SERVER_URL}/queue/token/status?token={token}
 
 ```json
 {
-  "code": "TOKEN_NOT_FOUND",
-  "message": "토큰 정보를 찾을 수 없습니다"
-}
-```
-
-
-```json
-{
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "expiresAt": "2025-01-01T13:00:00",
     "queueOrder": 1
+}
+```
+
+**Error**
+```json
+{
+  "code": "TOKEN_NOT_FOUND",
+  "message": "토큰 정보를 찾을 수 없습니다"
 }
 ```
 
@@ -118,14 +117,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
 
 **Response**
 
-401 UNAUTHORIZED
-```json
-{
-  "code": "TOKEN_EXPIRED",
-  "message": "토큰이 만료되었습니다"
-}
-```
-
 ```json
 {
     {
@@ -146,6 +137,14 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
     }
 }
 ```
+**Error**
+
+```json
+{
+  "code": "TOKEN_EXPIRED",
+  "message": "토큰이 만료되었습니다"
+}
+```
 
 ---
 
@@ -164,13 +163,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 ```
 
 **Response**
-
-```json
-{
-  "code": "NO_SEATS_AVAILABLE",
-  "message": "예약 가능한 좌석이 없습니다."
-}
-```
 
 ```json
 {
@@ -209,6 +201,14 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
   ]
 }
 ```
+**Error**
+
+```json
+{
+  "code": "NO_SEATS_AVAILABLE",
+  "message": "예약 가능한 좌석이 없습니다."
+}
+```
 
 ---
 
@@ -230,6 +230,15 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
       }'
 ```
 **Response**
+
+```json
+{
+  "code": "TEMPORARY_RESERVATION_SUCCESS",
+  "message": "좌석이 임시 예약되었습니다. 결제를 완료해주세요, 만료시간 : yyyy-mm-dd hh:mm:ss"
+} 
+```
+
+**Error**
 ```json
 {
   "code": "SEAT_NOT_FOUND",
@@ -242,14 +251,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
   "message": "이미 예약된 좌석입니다. 다른 좌석을 선택해주세요"
 } 
 ```
-200 OK
-```json
-{
-  "code": "TEMPORARY_RESERVATION_SUCCESS",
-  "message": "좌석이 임시 예약되었습니다. 결제를 완료해주세요, 만료시간 : yyyy-mm-dd hh:mm:ss"
-} 
-```
-
 ---
 
 ### 7. 콘서트 좌석 결제 API
@@ -272,6 +273,18 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
+    "status": "PAYMENT_SUCCESS",
+    "message": "결제가 성공적으로 완료되었습니다.",
+    "reservationId": "12345",
+    "seatNo": "1",
+    "concertVenue" : "서울 잠실 종합운동장",
+    "concertDate" : "2025-01-01",
+    "concertTime" : "13:00"
+}
+```
+**Error**
+```json
+{
     "status": "PAYMENT_FAILED",
     "message": "결제에 실패했습니다. 다시 시도해주세요."
 }
@@ -289,18 +302,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
   "point": 2000,
   "message": "포인트 부족"
 } 
-```
-
-```json
-{
-    "status": "PAYMENT_SUCCESS",
-    "message": "결제가 성공적으로 완료되었습니다.",
-    "reservationId": "12345",
-    "seatNo": "1",
-    "concertVenue" : "서울 잠실 종합운동장",
-    "concertDate" : "2025-01-01",
-    "concertTime" : "13:00"
-}
 ```
 
 ---
@@ -326,16 +327,16 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-    "status": "CHARGE_FAILED",
-    "message": "포인트 충전에 실패했습니다. 다시 시도해주세요."
-}
-```
-
-```json
-{
     "status": "CHARGE_SUCCESS",
     "message": "포인트가 성공적으로 충전되었습니다.",
     "currentPoints": 5000
+}
+```
+**Error**
+```json
+{
+    "status": "CHARGE_FAILED",
+    "message": "포인트 충전에 실패했습니다. 다시 시도해주세요."
 }
 ```
 
