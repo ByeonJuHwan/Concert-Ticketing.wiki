@@ -76,19 +76,10 @@ curl -X GET https://{SERVER_URL}/queue/token/status?token={token}
 
 ```https
 curl -X GET https://{SERVER_URL}/concerts\
-  -H "Authorization: Bearer {token}"
 ```
 
 **Response**
-```json
-401 UNAUTHORIZED
-{
-  "code": "TOKEN_EXPIRED",
-  "message": "토큰이 만료되었습니다"
-}
-```
 
-200 OK
 ```json
 
 {
@@ -111,8 +102,7 @@ curl -X GET https://{SERVER_URL}/concerts\
 }
 
 ```
-
-—-
+---
 
 ### 4. 예약 가능한 날짜 조회 API
 
@@ -358,7 +348,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
-| GET |/points/current |포인트 조회| 
+| GET |/points/current?userId={userId} |포인트 조회| 
 
 **Request**
 
