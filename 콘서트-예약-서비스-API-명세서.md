@@ -15,6 +15,8 @@
 ```
 **Response**
 
+500 Error
+
 ```json
 {
     "status": "TOKEN_GENERATION_FAILED",
@@ -53,6 +55,7 @@ curl -X GET https://{SERVER_URL}/queue/token/status/{userId}
 }
 ```
 
+200 OK
 ```json
 {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -78,11 +81,14 @@ curl -X GET https://{SERVER_URL}/concerts\
 
 **Response**
 ```json
+401 UNAUTHORIZED
 {
   "code": "TOKEN_EXPIRED",
   "message": "토큰이 만료되었습니다"
 }
 ```
+
+200 OK
 ```json
 
 {
@@ -123,6 +129,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
 
 **Response**
 
+401 UNAUTHORIZED
 ```json
 {
   "code": "TOKEN_EXPIRED",
@@ -130,6 +137,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
 }
 ```
 
+200 OK
 ```json
 {
     {
@@ -176,6 +184,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 }
 ```
 
+200 OK
 ```json
 {
   "concertOptionId" : 1,
@@ -216,7 +225,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ---
 
-### 5. 콘서트 좌석 예약 API
+### 6. 콘서트 좌석 예약 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -246,6 +255,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
   "message": "이미 예약된 좌석입니다. 다른 좌석을 선택해주세요"
 } 
 ```
+200 OK
 ```json
 {
   "code": "TEMPORARY_RESERVATION_SUCCESS",
@@ -255,7 +265,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ---
 
-### 6. 콘서트 좌석 결제 API
+### 7. 콘서트 좌석 결제 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -308,7 +318,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ---
 
-### 7. 포인트 충전 API
+### 8. 포인트 충전 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
@@ -344,7 +354,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ---
 
-### 8. 포인트 조회 API
+### 9. 포인트 조회 API
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
