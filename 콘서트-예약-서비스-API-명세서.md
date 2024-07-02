@@ -17,8 +17,6 @@
 
 ```json
 {
-    "status": "TOKEN_GENERATION_SUCCESS",
-    "message": "토큰이 성공적으로 생성되었습니다.",
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
 ```
