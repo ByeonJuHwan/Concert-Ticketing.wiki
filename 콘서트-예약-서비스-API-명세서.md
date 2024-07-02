@@ -205,6 +205,13 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
+  "code": "TOKEN_EXPIRED",
+  "message": "토큰이 만료되었습니다"
+}
+```
+
+```json
+{
   "code": "NO_SEATS_AVAILABLE",
   "message": "예약 가능한 좌석이 없습니다."
 }
@@ -239,6 +246,13 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 ```
 
 **Error**
+
+```json
+{
+  "code": "TOKEN_EXPIRED",
+  "message": "토큰이 만료되었습니다"
+}
+```
 ```json
 {
   "code": "SEAT_NOT_FOUND",
@@ -283,6 +297,13 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 }
 ```
 **Error**
+
+```json
+{
+  "code": "TOKEN_EXPIRED",
+  "message": "토큰이 만료되었습니다"
+}
+```
 ```json
 {
     "status": "PAYMENT_FAILED",
