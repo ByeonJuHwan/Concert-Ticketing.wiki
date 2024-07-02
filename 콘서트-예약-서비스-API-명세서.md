@@ -34,7 +34,7 @@
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
-| GET |/queue/token/status?token={token}| 대기열 정보 확인| 
+| GET |/queue/tokens/{token}/status| 대기열 정보 확인| 
 
 **Request**
 
