@@ -47,8 +47,9 @@ curl -X GET https://{SERVER_URL}/queue/token/status?token={token}
 ```json
 {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "expiresAt": "2025-01-01T13:00:00",
-    "queueOrder": 1
+    "status" : "ACTIVE"
+    "remainingTime" : 360
+    "queueOrder": 10
 }
 ```
 
