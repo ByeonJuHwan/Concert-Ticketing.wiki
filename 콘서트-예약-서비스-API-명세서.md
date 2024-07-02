@@ -287,8 +287,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-    "status": "PAYMENT_SUCCESS",
-    "message": "결제가 성공적으로 완료되었습니다.",
     "reservationId": "12345",
     "seatNo": "1",
     "concertVenue" : "서울 잠실 종합운동장",
@@ -348,8 +346,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-    "status": "CHARGE_SUCCESS",
-    "message": "포인트가 성공적으로 충전되었습니다.",
     "currentPoints": 5000
 }
 ```
@@ -380,8 +376,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-    "status": "SUCCESS",
-    "message": "포인트 조회가 성공적으로 완료되었습니다.",
     "currentPoints": 5000
 }
 ```
