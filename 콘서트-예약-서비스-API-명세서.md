@@ -281,12 +281,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 ```
 ```json
 {
-    "status": "PAYMENT_FAILED",
-    "message": "결제에 실패했습니다. 다시 시도해주세요."
-}
-```
-```json
-{
    "status": "SEAT_ALLOCATION_EXPIRED",
    "message": "좌석 임시 배정 시간이 만료되었습니다. 다시 시도해주세요."
 } 
