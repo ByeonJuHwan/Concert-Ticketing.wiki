@@ -15,7 +15,6 @@
 ```
 **Response**
 
-500 Error
 
 ```json
 {
@@ -24,7 +23,7 @@
 }
 ```
 
-**200 OK**
+
 ```json
 {
     "status": "TOKEN_GENERATION_SUCCESS",
@@ -55,7 +54,7 @@ curl -X GET https://{SERVER_URL}/queue/token/status?token={token}
 }
 ```
 
-200 OK
+
 ```json
 {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -127,7 +126,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
 }
 ```
 
-200 OK
 ```json
 {
     {
@@ -174,7 +172,6 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 }
 ```
 
-200 OK
 ```json
 {
   "concertOptionId" : 1,
