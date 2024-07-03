@@ -84,22 +84,28 @@ curl -X GET https://{SERVER_URL}/concerts\
 ```json
 
 {
-    "concerts": [
-        {
-            "id": 1,
-            "concertName": "에스파 콘서트",
-            "concertDate": "2025-01-01",
-            "concertTime": "19:00",
-            "concertVenue": "서울 잠실 종합운동장"
-        },
-        {
-            "id": 2,
-            "concertName": "카라 콘서트",
-            "concertDate": "2025-02-01",
-            "concertTime": "18:00",
-            "concertVenue": "부산 사직 종합운동장"
-        }
-    ]
+    "result": {
+        "concerts": [
+            {
+                "concertName": "아이유 콘서트",
+                "singer": "아이유",
+                "startDate": "2024-02-01",
+                "endDate": "2024-02-12",
+                "reserveStartDate": "2024-01-01",
+                "reserveEndDate": "2024-01-31",
+                "id": 1
+            },
+            {
+                "concertName": "에스파 콘서트",
+                "singer": "에스파",
+                "startDate": "2024-02-01",
+                "endDate": "2024-02-12",
+                "reserveStartDate": "2024-01-01",
+                "reserveEndDate": "2024-01-31",
+                "id": 2
+            }
+        ]
+    }
 }
 
 ```
