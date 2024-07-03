@@ -128,21 +128,25 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
 
 ```json
 {
-    {
-        "concertId": 1,
-        "title": "에스파 Supernova",
-        "concertDate": "2024-07-15",
-        "concertTime" : "13:00",
-        "concertVenue": "잠실 종합 운동장",
-        "availableSeats": 50
-    },
-    {
-        "concertId": 1,
-        "title": "에스파 Supernova",
-        "concertDate": "2024-07-16",
-        "concertTime" : "18:00"
-        "concertVenue": "도쿄돔",
-        "availableSeats": 50
+    "result": {
+        "concerts": [
+            {
+                "concertId": 1,
+                "title": "에스파 콘서트",
+                "concertDate": "024-07-15",
+                "concertTime": "13:00",
+                "concertVenue": "잠실 종합 운동장",
+                "availableSeats": 50
+            },
+            {
+                "concertId": 1,
+                "title": "에스파 콘서트",
+                "concertDate": "024-07-16",
+                "concertTime": "18:00",
+                "concertVenue": "도쿄돔",
+                "availableSeats": 50
+            }
+        ]
     }
 }
 ```
