@@ -348,7 +348,9 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-    "currentPoints": 5000
+    "result": {
+        "currentPoints": 5000
+    }
 }
 ```
 **Error**
@@ -365,7 +367,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
-| GET |/points/current?userId={userId} |포인트 조회| 
+| GET |/points/current/{userId} |포인트 조회| 
 
 **Request**
 
@@ -378,7 +380,9 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-    "currentPoints": 5000
+    "result": {
+        "currentPoints": 5000
+    }
 }
 ```
 
