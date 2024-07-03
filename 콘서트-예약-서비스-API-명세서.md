@@ -372,7 +372,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 **Request**
 
 ```https
-  curl -X GET https://{SERVER_URL}/points/current?userId={userId} \
+  curl -X GET https://{SERVER_URL}/points/current/{userId}
   -H "Content-Type: application/json"
 ```
 
