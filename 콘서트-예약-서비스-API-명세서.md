@@ -240,9 +240,11 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-  "status": "PENDING",
-  "expiresAt": "yyyy-mm-dd hh:mm:ss",
-} 
+    "result": {
+        "status": "PENDING",
+        "expiresAt": "2024-07-03T23:40:25.775651"
+    }
+}
 ```
 
 **Error**
