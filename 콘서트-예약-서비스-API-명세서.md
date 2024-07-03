@@ -181,7 +181,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 {
     "result": {
         "concertOptionId": 1,
-        "list": [
+        "seats": [
             {
                 "seatId": 1,
                 "seatNumber": 1,
