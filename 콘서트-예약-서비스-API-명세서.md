@@ -17,7 +17,9 @@
 
 ```json
 {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    "result": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+    }
 }
 ```
 
@@ -46,10 +48,12 @@ curl -X GET https://{SERVER_URL}/queue/token/status?token={token}
 
 ```json
 {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "status" : "ACTIVE"
-    "remainingTime" : 360
-    "queueOrder": 10
+    "result": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
+        "status": "ACTIVE",
+        "queueOrder": 10,
+        "remainingTime": 360
+    }
 }
 ```
 
