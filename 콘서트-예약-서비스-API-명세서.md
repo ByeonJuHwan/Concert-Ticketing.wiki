@@ -282,7 +282,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
   curl -X POST https://{SERVER_URL}/concerts/payments \
   -H "Authorization: Bearer {token}" \
   -d '{ \
-        "userId": {userId} \
+        "reservationId": {reservationId} \
       }'
 ```
 **Response**
