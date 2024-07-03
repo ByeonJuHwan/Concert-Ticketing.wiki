@@ -179,39 +179,26 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-  "concertOptionId" : 1,
-  "seats": [
-    {
-      "seat_id": 1,
-      "seat_number": 1,
-      "price": 5000
-    },
-    {
-      "seat_id": 23,
-      "seat_number": 16,
-      "price": 5000
-    },
-    {
-      "seat_id": 29,
-      "seat_number": 17,
-      "price": 5000
-    },
-    {
-      "seat_id": 59,
-      "seat_number": 25,
-      "price": 7500
-    },
-    {
-      "seat_id": 61,
-      "seat_number": 48,
-      "price": 10000
-    },
-    {
-      "seat_id": 89,
-      "seat_number": 50,
-      "price": 10000
+    "result": {
+        "concertOptionId": 1,
+        "list": [
+            {
+                "seatId": 1,
+                "seatNumber": 1,
+                "price": 5000
+            },
+            {
+                "seatId": 23,
+                "seatNumber": 16,
+                "price": 5000
+            },
+            {
+                "seatId": 29,
+                "seatNumber": 17,
+                "price": 10000
+            }
+        ]
     }
-  ]
 }
 ```
 **Error**
