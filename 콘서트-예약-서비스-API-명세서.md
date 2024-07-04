@@ -165,7 +165,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertId}/dates/available \
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
-| GET |/concert/{concertOptionId}/seats/available|예약 가능한 좌석 조회 | 
+| GET |/concerts/{concertOptionId}/seats/available|예약 가능한 좌석 조회 | 
 
 
 **Request**
@@ -289,7 +289,7 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ```json
 {
-    "reservationId": "12345",
+    "reservationId": "1",
     "seatNo": "1",
     "concertVenue" : "서울 잠실 종합운동장",
     "concertDate" : "2025-01-01",
