@@ -1,13 +1,15 @@
+## API 명세서
+
 ### 1. 유저 대기열 토큰 발급
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
-| POST |/queue/token| 대기열 등록| 
+| POST |/queue/tokens| 대기열 등록| 
 
 **Request**
 
 ```https
-  curl -X POST https://{SERVER_URL}/queue/token \
+  curl -X POST https://{SERVER_URL}/queue/tokens \
   -H "Content-Type: application/json" \
   -d '{ \
         "userId": "{userId}", \
@@ -34,14 +36,14 @@
 ---
 ### 2. 유저 토큰 정보 조회 API
 
-| Method | URI | Description         |
-|-----|-----|---------------------|
-| GET |/queue/tokens/{token}/status| 대기열 정보 확인| 
+| Method | URI                           | Description         |
+|-----|-------------------------------|---------------------|
+| GET | /queue/tokens/status/{userId} | 대기열 정보 확인| 
 
 **Request**
 
 ```https
-curl -X GET https://{SERVER_URL}/queue/token/status?token={token}
+curl -X GET https://{SERVER_URL}/queue/tokens/status/{userId}
 ```
 
 **Response**
@@ -115,7 +117,7 @@ curl -X GET https://{SERVER_URL}/concerts\
 
 | Method | URI | Description         |
 |-----|-----|---------------------|
-| GET |/concerts/{concertId}/dates/available |예약 가능한 날짜 조회 | 
+| GET |/concerts/{concertId}/available-dates |예약 가능한 날짜 조회 | 
 
 **Request**
 
@@ -271,9 +273,9 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
 
 ### 7. 콘서트 좌석 결제 API
 
-| Method | URI | Description         |
-|-----|-----|---------------------|
-| POST |/concerts/payments|콘서트 좌석 결재 | 
+| Method | URI          | Description         |
+|-----|--------------|---------------------|
+| POST | /payment/pay |콘서트 좌석 결재 | 
 
 
 **Request**
@@ -385,4 +387,3 @@ curl -X GET https://{SERVER_URL}/concerts/{concertOptionId}/seats/available \
     }
 }
 ```
-
